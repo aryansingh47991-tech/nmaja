@@ -1,0 +1,300 @@
+{
+  "entities": {
+    "PublicUserProfile": {
+      "title": "PublicUserProfile",
+      "description": "Publicly discoverable profile for an adult-verified VYBEMATE user with online presence and moderation status. Zero PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_]+$" },
+        "bio": { "type": "string", "minLength": 0, "maxLength": 320 },
+        "vibePrompt": { "type": "string", "minLength": 0, "maxLength": 140 },
+        "age": { "type": "integer" },
+        "isAdultVerified": { "type": "boolean" },
+        "isAiProfile": { "type": "boolean" },
+        "avatarUrl": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "photos": { "type": "array" },
+        "interests": { "type": "array" },
+        "city": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "showLocation": { "type": "boolean" },
+        "discoverable": { "type": "boolean" },
+        "isOnline": { "type": "boolean" },
+        "lastActiveAt": { "type": "string", "format": "date-time" },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "suspensionReason": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "displayName", "username", "bio", "vibePrompt",
+        "age", "isAdultVerified", "isAiProfile", "avatarUrl", "photos",
+        "interests", "city", "showLocation", "discoverable",
+        "isOnline", "lastActiveAt", "accountStatus", "suspensionReason",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "PrivateUserAccount": {
+      "title": "PrivateUserAccount",
+      "description": "Strictly owner-only PII, age verification record, privacy controls, and FCM push token.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "birthYear": { "type": "integer" },
+        "isAdultVerified": { "type": "boolean" },
+        "adultCertifiedAt": { "type": "string", "format": "date-time" },
+        "showLocation": { "type": "boolean" },
+        "showOnlineStatus": { "type": "boolean" },
+        "discoverable": { "type": "boolean" },
+        "readReceipts": { "type": "boolean" },
+        "pushEnabled": { "type": "boolean" },
+        "fcmToken": { "type": "string", "minLength": 0, "maxLength": 512 },
+        "minAgePreference": { "type": "integer" },
+        "maxAgePreference": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "email", "birthYear", "isAdultVerified", "adultCertifiedAt",
+        "showLocation", "showOnlineStatus", "discoverable", "readReceipts",
+        "pushEnabled", "fcmToken", "minAgePreference", "maxAgePreference",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Unique lowercase username reservation mapped to a single owner UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "UserBlock": {
+      "title": "UserBlock",
+      "description": "Directed user block record stored under the blocker's private subcollection.",
+      "type": "object",
+      "properties": {
+        "blockerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "blockedUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockerUid", "blockedUid", "reason", "createdAt"]
+    },
+    "DiscoveryLike": {
+      "title": "DiscoveryLike",
+      "description": "Directed like or pass interaction from one verified adult to another user.",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "enum": ["like", "pass"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "toUid", "action", "createdAt"]
+    },
+    "MutualMatch": {
+      "title": "MutualMatch",
+      "description": "Mutual match between two verified adults with deterministic sorted ID.",
+      "type": "object",
+      "properties": {
+        "userA": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userB": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participants": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "unmatched"] },
+        "lastMessageText": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "lastMessageSenderId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "unreadByA": { "type": "integer" },
+        "unreadByB": { "type": "integer" },
+        "typingUid": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userA", "userB", "participants", "status", "lastMessageText",
+        "lastMessageSenderId", "unreadByA", "unreadByB", "typingUid",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Private chat message between mutually matched users.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["text", "image", "voice"] },
+        "text": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "mediaUrl": { "type": "string", "minLength": 0, "maxLength": 65000 },
+        "audioDurationSec": { "type": "integer" },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "senderId", "type", "text", "mediaUrl", "audioDurationSec", "readBy", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "In-app notification delivered to a specific recipient user, including support alerts.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["match", "like", "message", "safety", "support"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "relatedId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "actorUid", "type", "title", "body", "relatedId", "read", "createdAt"]
+    },
+    "SafetyReport": {
+      "title": "SafetyReport",
+      "description": "Moderation report submitted by a verified user against an account or message.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportedUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["harassment", "underage", "spam", "inappropriate", "fake_profile"] },
+        "details": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "reportedMessageExcerpt": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "status": { "type": "string", "enum": ["submitted", "reviewed", "action_taken"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "reportedUid", "category", "details", "reportedMessageExcerpt", "status", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized super admin registry record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "role": { "type": "string", "enum": ["super_admin"] },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "displayName", "createdAt"]
+    },
+    "AdminConfigStatus": {
+      "title": "AdminConfigStatus",
+      "description": "Publicly readable status indicating whether first-time admin setup is complete.",
+      "type": "object",
+      "properties": {
+        "setupComplete": { "type": "boolean" },
+        "adminEmail": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["setupComplete", "adminEmail", "updatedAt"]
+    },
+    "AdminCredentials": {
+      "title": "AdminCredentials",
+      "description": "Admin-only salted hash credentials set during first-time setup.",
+      "type": "object",
+      "properties": {
+        "adminEmail": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "passcodeHash": { "type": "string", "minLength": 32, "maxLength": 256 },
+        "passcodeSalt": { "type": "string", "minLength": 16, "maxLength": 128 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminEmail", "passcodeHash", "passcodeSalt", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "SupportThread": {
+      "title": "SupportThread",
+      "description": "Centralized VYBEMATE Support inbox thread for a specific user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "userUsername": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "userAvatar": { "type": "string", "minLength": 0, "maxLength": 2048 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "lastMessageText": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "lastSenderRole": { "type": "string", "enum": ["user", "support"] },
+        "unreadByAdmin": { "type": "integer" },
+        "unreadByUser": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "userName", "userUsername", "userAvatar", "status",
+        "lastMessageText", "lastSenderRole", "unreadByAdmin", "unreadByUser",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Message inside a VYBEMATE Support thread. Admin replies must always identify as VYBEMATE Support.",
+      "type": "object",
+      "properties": {
+        "threadUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderRole": { "type": "string", "enum": ["user", "support"] },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["threadUid", "senderUid", "senderRole", "senderName", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PublicUserProfile" },
+      "description": "Adult-verified public discovery profiles (zero PII)."
+    },
+    "/userPrivate/{userId}": {
+      "schema": { "$ref": "#/entities/PrivateUserAccount" },
+      "description": "Owner-only PII, age verification record, privacy controls, and push token."
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Unique lowercase username claims."
+    },
+    "/users/{userId}/blocks/{targetUid}": {
+      "schema": { "$ref": "#/entities/UserBlock" },
+      "description": "Owner-only list of blocked user UIDs."
+    },
+    "/likes/{likeId}": {
+      "schema": { "$ref": "#/entities/DiscoveryLike" },
+      "description": "Deterministic fromUid_toUid interaction records."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MutualMatch" },
+      "description": "Mutual matches between two verified adults."
+    },
+    "/matches/{matchId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Private 1:1 messages restricted strictly to active match participants (admin read-only moderation)."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Private per-recipient notifications including VYBEMATE Support alerts."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SafetyReport" },
+      "description": "Safety and moderation reports."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized super admin accounts."
+    },
+    "/adminConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AdminConfigStatus" },
+      "description": "Admin first-time setup status and salted credentials (credentials doc restricted strictly to admins)."
+    },
+    "/supportThreads/{userId}": {
+      "schema": { "$ref": "#/entities/SupportThread" },
+      "description": "Centralized VYBEMATE Support inbox threads."
+    },
+    "/supportThreads/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessage" },
+      "description": "Support thread messages strictly attributed to user or VYBEMATE Support."
+    }
+  }
+}

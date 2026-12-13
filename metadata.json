@@ -1,0 +1,6 @@
+{
+  "name": "VYBEMATE",
+  "description": "Find Your Vibe. Make Your Connection. A social discovery and mutual matching platform for verified adults.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

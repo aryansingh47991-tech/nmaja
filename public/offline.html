@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7047EB" />
+    <title>Offline — VYBEMATE</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: linear-gradient(180deg, #ffffff 0%, #f7f4ff 100%);
+        color: #141122;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: #ffffff;
+        border: 1px solid #eae6f5;
+        border-radius: 28px;
+        padding: 36px 28px;
+        text-align: center;
+        box-shadow: 0 24px 60px -24px rgba(20, 17, 34, 0.16);
+      }
+      .logo {
+        width: 72px;
+        height: 72px;
+        margin: 0 auto 20px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, #8b5cf6 0%, #7047eb 60%, #4e2bc4 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 14px 30px -10px rgba(112, 71, 235, 0.45);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: #f1ecff;
+        color: #4e2bc4;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #7047eb;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0 0 24px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #5b5675;
+      }
+      .btn {
+        width: 100%;
+        height: 48px;
+        border: none;
+        border-radius: 16px;
+        background: #7047eb;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 12px 24px -10px rgba(112, 71, 235, 0.55);
+      }
+      .btn:hover {
+        background: #5e35d8;
+      }
+      .status {
+        margin-top: 14px;
+        font-size: 12px;
+        color: #8a84a3;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="logo" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 512 512" fill="none">
+          <path
+            d="M120 150L256 382L392 150"
+            stroke="#FFFFFF"
+            stroke-width="54"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M256 198C256 198 228 166 198 173C173 179 162 206 173 229C186 254 256 300 256 300C256 300 326 254 339 229C350 206 339 179 314 173C284 166 256 198 256 198Z"
+            fill="#FFFFFF"
+          />
+        </svg>
+      </div>
+      <div class="badge">
+        <span class="dot"></span>
+        <span>You&apos;re Offline</span>
+      </div>
+      <h1>Connection Paused</h1>
+      <p>
+        VYBEMATE needs an internet connection to sync live mutual matches and messages. Any queued messages will stay safe until you reconnect.
+      </p>
+      <button class="btn" type="button" onclick="window.location.href='/'">
+        Try Reconnecting
+      </button>
+      <div class="status" id="status-text">Waiting for network connection...</div>
+    </main>
+    <script>
+      window.addEventListener('online', function () {
+        var el = document.getElementById('status-text');
+        if (el) el.textContent = 'Back online! Reconnecting to VYBEMATE...';
+        window.location.replace('/');
+      });
+    </script>
+  </body>
+</html>
